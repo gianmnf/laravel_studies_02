@@ -1,42 +1,33 @@
 @extends('layouts.main_layout')
 @section('content')
-    <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-6">
-                <form action="{{ route('submit') }}" method="post">
-                    @csrf
+    @production
+        <p>I'm on a Production Environment</p>
+    @else
+        <p>I'm not on a Production Environment</p>
+    @endproduction
 
-                    <div class="mb-3">
-                        <label class="form-label">Username:</label>
-                        <input type="text" name="username" class="form-control">
-                    </div>
+    @env(['local', 'development'])
+        <p>I'm on the {{ env('APP_ENV') }} environment</p>
+    @endenv
 
-                    <div class="mb-3">
-                        <label class="form-label">Password:</label>
-                        <input type="password" name="password" class="form-control">
-                    </div>
+    {{-- form with validation errors --}}
+    <form action="{{ route('submit') }}" method="post">
+        @csrf
 
-                    <div class="mb-3">
-                        <button class="btn btn-primary">
-                            Login
-                        </button>
-                    </div>
-                </form>
-            </div>
+        <div>
+            <input type="text" name="name">
+            @error('name')
+                <div class="alert alert-danger">{{ $message }}</div>
+            @enderror
         </div>
-    </div>
+        <div>
+            <input type="text" name="country">
+            @error('country')
+                <div class="alert alert-danger">{{ $message }}</div>
+            @enderror
+        </div>
 
-    {{-- running PHP code inside a view --}}
-    @php
-        $value = 100;
-        $value1 = '<span class="text-warning">' . $value . '</span>';
-        $name = "john doe";
-    @endphp
+        <button type="submit">Submit</button>
 
-    <h3>{{ $value }}</h3>
-    <h3>{!! $value1 !!}</h3>
-    <h3>{{ $value * 1000 }}</h3>
-
-    <h3> $name have <span class="text-info">{{ strlen($name) }}</span> characters</h3>
-
+    </form>
 @endsection
