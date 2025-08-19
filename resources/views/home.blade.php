@@ -1,6 +1,8 @@
 @extends('layouts.main_layout')
 @section('content')
 
-<p class="display-1 text-center">Hello World</p>
+{{-- blade comment --}}
+<p><?= $name ?></p>
+<p>{{ $name }}</p>
 
 @endsection
