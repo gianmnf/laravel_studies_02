@@ -1,23 +1,30 @@
 @extends('layouts.main_layout')
 @section('content')
 
-{{-- empty --}}
-@empty($value)
-    <p>NOT FOUND</p>
-@else
-    <p>EXISTS</p>
-@endempty
+{{-- for --}}
+@for($index = 0; $index < 5; $index++)
+    <h1>{{ $index }}</h1>
+@endfor
 
-{{-- isset --}}
-@isset($values)
-    <p>THE VARIABLE EXISTS</p>
-@else
-    <p>THE VARIABLE DOESN'T EXIST</p>
-@endisset
+{{-- foreach --}}
+@foreach($cities as $city)
+    <h1>{{ $city }}</h1>
+@endforeach
 
-{{-- unless --}}
-@unless($value != 100)
-    <p>OK!!!</p>
-@endunless
+{{-- forelse --}}
+@forelse($names as $name)
+    <p>{{ $name }}</p>
+@empty
+    <p>Names are empty</p>
+@endforelse
+
+{{-- while --}}
+@while($indexVal < 20)
+    <p>Index: {{ $indexVal }}</p>
+
+    @php
+      $indexVal++;  
+    @endphp
+@endwhile
 
 @endsection
