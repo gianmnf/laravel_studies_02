@@ -1,8 +1,8 @@
 # Laravel Studies
-Este projeto foi criado no contexto do curso
+This project was created on the course
 Laravel Completo - Framework, ecossistema e Projetos Web (Udemy)
 @João Ribeiro
 
-# Instalação
-Abrir o terminal e executar o seguinte comando:
+# Installation
+Run the following command on the terminal:
 composer update
